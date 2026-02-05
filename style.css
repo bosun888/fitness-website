@@ -1,27 +1,38 @@
+/* 1. Global Reset & Base Styles */
+* {
+  box-sizing: border-box; /* Prevents padding from breaking layout width */
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   line-height: 1.6;
+  overflow-x: hidden; /* Prevents accidental horizontal scrolling */
 }
 
+/* 2. Navigation - Mobile First */
 .navbar {
   display: flex;
-  justify-content: space-between;
-  padding: 15px 30px;
+  flex-direction: column; /* Stack logo and links on small screens */
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
   background: black;
   color: white;
   position: sticky;
   top: 0;
+  z-index: 1000;
 }
 
 .navbar a {
   color: white;
-  margin-left: 15px;
   text-decoration: none;
+  font-size: 0.9rem;
 }
 
+/* 3. Hero Section */
 .hero {
-  height: 100vh;
+  min-height: 60vh; /* Better than fixed height for content scaling */
   background: linear-gradient(45deg, #222, #555);
   color: white;
   display: flex;
@@ -29,46 +40,80 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
+  padding: 20px;
 }
 
+/* 4. Sections & Layout */
 .section {
-  padding: 60px 20px;
+  padding: 40px 20px;
   text-align: center;
 }
 
 .gray { background: #f1f1f1; }
 .dark { background: #111; color: white; }
-.center { text-align: center; }
 
 .programs {
   display: flex;
   gap: 20px;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* Allows cards to wrap to the next line */
 }
 
 .card {
   border: 1px solid #ddd;
   padding: 20px;
-  width: 220px;
+  flex: 1 1 280px; /* Grow, shrink, and set base width to 280px */
+  max-width: 400px; /* Prevents cards from getting too wide on desktop */
+}
+
+/* 5. Forms & Inputs */
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+}
+
+input, textarea {
+  padding: 12px; /* Larger tap targets for mobile */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%;
 }
 
 .btn, button {
   background: black;
   color: white;
-  padding: 10px 15px;
+  padding: 12px 20px;
   border: none;
   cursor: pointer;
+  transition: opacity 0.3s;
 }
 
-body { font-family: Arial; margin:0 }
-.navbar { background:black; color:white; padding:15px }
-.hero { height:60vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#222; color:white }
-.section { padding:40px; text-align:center }
-button { padding:8px 15px; background:black; color:white; border:none; cursor:pointer }
-input { padding:8px; margin:5px }
+.btn:hover {
+  opacity: 0.8;
+}
 
-#contactForm { display:flex; flex-direction:column; gap:10px; max-width:400px; margin:auto }
-#contactForm input, #contactForm textarea { padding:8px; border-radius:5px; border:1px solid #ccc }
-#contactForm button { padding:10px; background:black; color:white; border:none; cursor:pointer }
-#contactResponse { text-align:center; margin-top:10px; color:#0f0 }
+/* 6. Media Queries for Desktop (Screens larger than 768px) */
+@media (min-width: 768px) {
+  .navbar {
+    flex-direction: row; /* Horizontal layout for desktop */
+    justify-content: space-between;
+    padding: 15px 50px;
+  }
+
+  .navbar a {
+    margin-left: 20px;
+    font-size: 1rem;
+  }
+
+  .hero {
+    height: 100vh; /* Full screen height only on desktop */
+  }
+
+  .section {
+    padding: 80px 40px;
+  }
+}
