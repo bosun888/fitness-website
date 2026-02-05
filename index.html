@@ -1,0 +1,101 @@
+// ===============================
+// PROJECT STRUCTURE
+// ===============================
+// fitness-website/
+//   ├── index.html
+//   ├── css/style.css
+//   ├── js/script.js
+//   ├── server/server.js
+//   ├── server/package.json
+//   └── server/.env
+
+
+// =====================================================
+// index.html
+// =====================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Built By James | Online Fitness Coaching</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <h2 class="logo">BuiltByJames</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#testimonials">Results</a>
+      <a href="#contact" class="btn">Join Now</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <h1>Transform Your Body. Build Real Strength.</h1>
+    <p>Online personal training & nutrition coaching</p>
+    <a href="#programs" class="btn">Start Today</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+      I'm James, an online fitness coach helping beginners lose fat and build muscle
+      with affordable programs and accountability.
+    </p>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" class="section programs">
+    <h2>Programs</h2>
+
+    <div class="card">
+      <h3>Starter Plan</h3>
+      <p>Workout + Meal Guide</p>
+      <h4>₦5,000</h4>
+      <button onclick="pay(5000)">Buy</button>
+    </div>
+
+    <div class="card">
+      <h3>Coaching Plan</h3>
+      <p>Monthly coaching</p>
+      <h4>₦20,000/mo</h4>
+      <button onclick="pay(20000)">Subscribe</button>
+    </div>
+
+    <div class="card">
+      <h3>1-on-1 Training</h3>
+      <h4>₦8,000/session</h4>
+      <a href="https://calendly.com" target="_blank">Book Session</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section gray">
+    <h2>Client Results</h2>
+    <p>"Lost 10kg in 3 months"</p>
+  </section>
+
+  <!-- EMAIL -->
+  <section class="section center">
+    <input id="email" placeholder="Enter email" />
+    <button onclick="subscribe()">Get Free Plan</button>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section dark">
+    <h2>Contact</h2>
+    <p>WhatsApp: +234xxxxxxxxxx</p>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
