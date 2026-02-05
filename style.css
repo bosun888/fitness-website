@@ -68,3 +68,7 @@ body { font-family: Arial; margin:0 }
 button { padding:8px 15px; background:black; color:white; border:none; cursor:pointer }
 input { padding:8px; margin:5px }
 
+#contactForm { display:flex; flex-direction:column; gap:10px; max-width:400px; margin:auto }
+#contactForm input, #contactForm textarea { padding:8px; border-radius:5px; border:1px solid #ccc }
+#contactForm button { padding:10px; background:black; color:white; border:none; cursor:pointer }
+#contactResponse { text-align:center; margin-top:10px; color:#0f0 }

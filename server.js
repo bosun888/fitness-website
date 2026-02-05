@@ -77,3 +77,29 @@ app.get("/emails", auth, async (req, res) => {
 });
 
 app.listen(5000, () => console.log("Server running http://localhost:5000"));
+
+const Contact = mongoose.model('Contact', {
+name: String,
+email: String,
+message: String,
+date: { type: Date, default: Date.now }
+});
+
+
+app.post('/contact', async (req,res)=>{
+try{
+await Contact.create({
+name: req.body.name,
+email: req.body.email,
+message: req.body.message
+});
+
+
+res.json({ message: 'Message sent successfully!' });
+
+
+// Optional: Send email notification using nodemailer
+}catch(err){
+res.status(500).json({ message: 'Failed to send message.' });
+}
+});
